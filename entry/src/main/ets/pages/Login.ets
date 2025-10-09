@@ -1,5 +1,6 @@
 @Entry
 @Component
+// 032201218 陈彦哲
 struct Login {
   @State username: string = '';
   @State password: string = '';
@@ -9,11 +10,11 @@ struct Login {
     Column() {
       Column({ space: 8 }) {
         Text('欢迎回来')
-          .fontSize(40)
+          .fontSize(30)
           .fontWeight(FontWeight.Bold)
           .alignSelf(ItemAlign.Start)
-        Text('陈彦哲AI互动平台')
-          .fontSize(24)
+        Text('传一农业物联网系统')
+          .fontSize(20)
           .fontColor(Color.Gray)
           .alignSelf(ItemAlign.Start)
       }
@@ -27,7 +28,7 @@ struct Login {
         // 账号输入框
         Stack({ alignContent: Alignment.Start }) {
           TextInput({ placeholder: '请输入账号' })
-            .backgroundColor('#F5F5F5')
+            .backgroundColor(Color.Transparent)  // 透明
             .height(48)
             .borderRadius(8)
             .fontSize(16)
@@ -47,6 +48,14 @@ struct Login {
             .alignSelf(ItemAlign.Center) // 垂直居中
             .margin({ left: 10 }) // 调整位置，让它离左边缘有一定距离
         }
+        .backgroundColor(Color.White)  // 设置Stack背景色为白色
+        .borderRadius(8)               // 设置Stack圆角
+        .shadow({                      // 添加阴影
+          radius: 8,
+          color: '#1a000000',          // 黑色，透明度10%左右（1a是10%的黑色）
+          offsetX: 0,
+          offsetY: 2
+        })
         .height(48) //
         .width('100%')
 
@@ -55,7 +64,7 @@ struct Login {
           // 1. 输入框组件
           TextInput({ placeholder: '请输入密码' })
             .type(InputType.Password)
-            .backgroundColor('#F5F5F5')
+            .backgroundColor(Color.Transparent)  // 透明
             .height(48)
             .borderRadius(8)
             .fontSize(16)
@@ -75,6 +84,14 @@ struct Login {
             .alignSelf(ItemAlign.Center) // 垂直居中
             .margin({ left: 10 }) // 调整位置
         }
+        .backgroundColor(Color.White)  // 设置Stack背景色为白色
+        .borderRadius(8)               // 设置Stack圆角
+        .shadow({                      // 添加阴影
+          radius: 8,
+          color: '#1a000000',          // 黑色，透明度10%左右（1a是10%的黑色）
+          offsetX: 0,
+          offsetY: 2
+        })
         .height(48) // 保证和输入框高度一致
         .width('100%')
 
@@ -83,7 +100,7 @@ struct Login {
           .width('100%')
           .height(50)
           .fontSize(18)
-          .backgroundColor(Color.Blue)
+          .backgroundColor("#1cbf6e")
           .margin({ top: 10 })
           .onClick(() => {
             if (this.username === '' || this.password === '') {
@@ -114,9 +131,9 @@ struct Login {
             Span('已阅读并同意')
               .fontSize(12)
               .fontColor(Color.Gray) // 其他文字保持灰色
-            Span('《用户协议》') // 只需要这个是链接
+            Span('《服务协议》') // 只需要这个是链接
               .fontSize(12)
-              .fontColor(Color.Blue) // 设置为蓝色
+              .fontColor("#2769e3") // 设置为蓝色
               .onClick(() => {
                 this.getUIContext().getRouter().pushUrl({ url: 'pages/AgreementPage' });
                 console.log('点击了用户协议链接！');
@@ -126,7 +143,7 @@ struct Login {
               .fontColor(Color.Gray) // 其他文字保持灰色
             Span('《隐私政策》') // 只需要这个是链接
               .fontSize(12)
-              .fontColor(Color.Blue) // 设置为蓝色
+              .fontColor("#2769e3") // 设置为蓝色
               .onClick(() => {
                 this.getUIContext().getRouter().pushUrl({ url: 'pages/AgreementPage' });
                 console.log('点击了用户协议链接！');
@@ -134,11 +151,6 @@ struct Login {
           }
         }
         .margin({ bottom: 20 });
-
-        // 版权信息
-        Text('版权所有 © 2024 陈彦哲AI互动平台')
-          .fontSize(10)
-          .fontColor(Color.Gray)
       }
       .width('100%')
       .height('30%')
@@ -149,9 +161,10 @@ struct Login {
     .linearGradient({
       angle: 180,
       colors: [
-        ['rgba(223,244,229,1)', 0],
-        ['rgba(223,244,229,1)', 0.3],
-        ['rgba(223,244,229,0)', 1],
+        ['#ddfefd', 0],      // 左上
+        ['#e1fee0', 0.5],    // 中间顶部
+        ['rgba(221,254,253,0.3)', 0.7],  // 中间偏下
+        ['rgba(225,254,224,0)', 1]       // 底部完全透明
       ]
     })
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
